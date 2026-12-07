@@ -31,27 +31,6 @@ An automatic light-activated relay switch built around an **LM393** dual voltage
 
 ---
 
-## Bill of Materials (Schematic)
-
-| Ref | Component | Value / Rating | Footprint in Schematic | Qty |
-| :--- | :--- | :--- | :--- | :---: |
-| `F1` | Fuse | Sized to circuit/load rating | — | 1 |
-| `U1` | Dual Comparator | `LM393` | `Package_DIP:DIP-8_W7.62mm_Socket` | 1 |
-| `U2` | Linear Voltage Regulator | `LM7805` | `Package_TO_SOT_THT:TO-220-3_Vertical` | 1 |
-| `Q1` | PNP Transistor | `BC327` | `Package_TO_SOT_THT:TO-92_Inline` | 1 |
-| `K1` | Relay | `SPDT 5VDC` (`G5LE-1`) | `Relay_THT:Relay_SPDT_Omron-G5LE-1` | 1 |
-| `LDR1` | Light-Dependent Resistor | `100 kΩ` (`LDR03`) | `OptoDevice:R_LDR_10x8.5mm_P7.6mm_Vertical` | 1 |
-| `RV1` | Potentiometer | `100 kΩ` | `TerminalBlock:TerminalBlock_bornier-3_P5.08mm` | 1 |
-| `R1` | Resistor | `10 kΩ` | `Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P2.54mm_Vertical` | 1 |
-| `C1` | Polarized Capacitor | `100 µF` | `Capacitor_THT:CP_Radial_D8.0mm_P3.80mm` | 1 |
-| `C2` | Polarized Capacitor | `1000 µF` | `Capacitor_THT:CP_Radial_D10.0mm_P5.00mm` | 1 |
-| `D1`, `D2`, `D3` | Diodes | General-purpose / rectifier diode | — | 3 |
-| `T1` | Transformer | `Transformer_1P_SS` (`12V-0V-12V`, `500 mA`) | `TerminalBlock:TerminalBlock_bornier-3_P5.08mm` | 1 |
-| `LA1` | Lamp | `Lamp` | `TerminalBlock:TerminalBlock_bornier-2_P5.08mm` | 1 |
-| `V1` | AC Input Source | `VSIN` (AC supply input) | `TerminalBlock:TerminalBlock_bornier-2_P5.08mm` | 1 |
-
----
-
 ## Notes for Future PCB / Iteration
 - Several THT and terminal-block footprints are already assigned in the `.kicad_sch` file; if you spin a PCB later, run **ERC** and **DRC**, assign footprints to any unfootprinted parts (`F1`, `D1`–`D3`), and verify exact transformer/relay/terminal pinouts.
 - If switching fluctuates near a twilight threshold, adding light hysteresis around the comparator can help prevent rapid relay chattering.
